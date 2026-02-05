@@ -11,7 +11,11 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: HomeView
+    component: HomeView,
+    meta: {
+      requiereAutorizacion: true,
+      esPublica: false
+    }
   },
   {
     path: '/about',
@@ -21,32 +25,56 @@ const routes = [
       {
         path: 'obtener-todos',
         name: 'obtenerTodos',
-        component: ObtenerTodosView
+        component: ObtenerTodosView,
+        meta: {
+          requiereAutorizacion: true,
+          esPublica: false
+        }
       },
       {
         path: 'obtener-por-id',
         name: 'obtenerPorId',
-        component: ObtenerPorIdView
+        component: ObtenerPorIdView,
+        meta: {
+          requiereAutorizacion: false,
+          esPublica: false
+        }
       },
       {
         path: 'guardar',
         name: 'guardar',
-        component: GuardarView
+        component: GuardarView,
+        meta: {
+          requiereAutorizacion: true,
+          esPublica: false
+        }
       },
       {
         path: 'actualizar',
         name: 'actualizar',
-        component: ActualizarView
+        component: ActualizarView,
+        meta: {
+          requiereAutorizacion: true,
+          esPublica: false
+        }
       },
       {
         path: 'actualizar-parcial',
         name: 'actualizarParcial',
-        component: ActualizarParcialView
+        component: ActualizarParcialView,
+        meta: {
+          requiereAutorizacion: false,
+          esPublica: false
+        }
       },
       {
         path: 'borrar',
         name: 'borrar',
-        component: BorrarView
+        component: BorrarView,
+        meta: {
+          requiereAutorizacion: true,
+          esPublica: false
+        }
       }
     ]
   }
@@ -56,5 +84,19 @@ const router = createRouter({
   history: createWebHashHistory(),
   routes
 })
+
+/*Configuracion del Guardian*/
+router.beforeEach((to, from, next)=>{
+  if(to.meta.requiereAutorizacion){
+    /*si requiere autorizacion le envio a una pagina de login*/
+    console.log("Redirigiendo a LOGIN");
+
+  }else{
+    /*si no requiere autorizacion le dejo sin validaciones */
+    console.log("Pase libre");
+    next();
+  }
+})
+
 
 export default router
