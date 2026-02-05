@@ -1,63 +1,99 @@
 import axios from "axios";
 
-// Definimos la URL base para no repetirla
-const API_URL = 'http://localhost:8081/matricula/api/v1.0/estudiantes';
+const consultarTodos = async (token) => {
+  const respuesta = axios
+    .get("http://localhost:8081/matricula/api/v1.0/estudiantes", {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      }
+    })
+    .then(respuesta => respuesta.data);
+  console.log(respuesta);
+  return respuesta;
+};
 
-const consultarTodos = async () => {
-    try {
-        const response = await axios.get(API_URL);
-        return response.data;
-    } catch (error) {
-        console.error("Error al consultar todos:", error);
-        throw error;
+const consultarPorId = async (id, token) => {
+  const respuesta = axios
+    .get(`http://localhost:8081/matricula/api/v1.0/estudiantes/${id}`, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      }
+    })
+    .then((respuesta) => respuesta.data);
+  console.log(respuesta);
+  return respuesta;
+};
+
+const guardar = async (body, token) => {
+  const r = axios
+    .post("http://localhost:8081/matricula/api/v1.0/estudiantes", body, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      }
+    })
+    .then((r) => r.data);
+  console.log(r);
+  return r;
+};
+
+const actualizar = async (id, body, token) => {
+  const r = axios
+    .put(`http://localhost:8081/matricula/api/v1.0/estudiantes/${id}`, body, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      }
+    })
+    .then((r) => r.data);
+  console.log(r);
+  return r;
+};
+
+const actualizarParcial = async (id, body, token) => {
+  const r = axios
+    .patch(`http://localhost:8081/matricula/api/v1.0/estudiantes/${id}`, body, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      }
+    })
+    .then((r) => r.data);
+  console.log(r);
+  return r;
+};
+
+const borrar = (id, token) => {
+  axios.delete(`http://localhost:8081/matricula/api/v1.0/estudiantes/${id}`, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
     }
+  }).then(r => r.data);
 }
 
-const consultarPorId = async (id) => {
-    try {
-        const response = await axios.get(`${API_URL}/${id}`);
-        return response.data;
-    } catch (error) {
-        console.error("Error al consultar por ID:", error);
-    }
+export async function obtenerEstudiantesFacade(token) {
+  return await consultarTodos(token);
 }
 
-const guardar = async (body) => {
-    try {
-        const response = await axios.post(API_URL, body);
-        return response.data;
-    } catch (error) {
-        console.error("Error al guardar:", error);
-    }
+export async function obtenerEstudiantePorIdFacade(id, token) {
+  return await consultarPorId(id, token);
 }
 
-const actualizar = async (id, body) => {
-    try {
-        const response = await axios.put(`${API_URL}/${id}`, body);
-        return response.data;
-    } catch (error) {
-        console.error("Error al actualizar:", error);
-    }
+export async function guardarFacade(body, token) {
+  return await guardar(body, token);
 }
 
-const borrar = async (id) => {
-    try {
-        const response = await axios.delete(`${API_URL}/${id}`);
-        return response.data;
-    } catch (error) {
-        console.error("Error al borrar:", error);
-    }
+export async function actualizarFacade(id, body, token) {
+  return await actualizar(id, body, token);
 }
 
-// Fachadas (Exportadas para tus componentes)
-export const consultarTodosFachada = async () => {
-    return await consultarTodos();
+export async function actualizarParcialFacade(id, body, token) {
+  return await actualizarParcial(id, body, token);
 }
 
-export const guardarFachada = async (body) => {
-    return await guardar(body);
-}
-
-export const borrarFachada = async (id) => {
-    return await borrar(id);
+export async function borrarFacade(id, token) {
+  return await borrar(id, token);
 }
