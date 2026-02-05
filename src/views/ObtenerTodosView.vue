@@ -1,5 +1,5 @@
 <template>
-  <ObtenerTodosComponent />
+  <ObtenerTodosComponents />
 </template>
 
 <script>

@@ -59,7 +59,6 @@ export default {
     async obtenerTodos() {
       try {
         this.cargando = true;
-        // Llamamos a la función correcta definida en el Facade
         this.estudiantes = await obtenerEstudiantesFacade(); 
       } catch (err) {
         this.error = "No se pudieron cargar los datos.";

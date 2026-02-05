@@ -3,9 +3,27 @@
     <router-link to="/">Home</router-link> |
     <router-link to="/about">About</router-link>
   </nav>
-  <router-view/>
+  <router-view />
 </template>
+<script setup>
+import { onMounted } from "vue";
+import { autorizacionClient } from "@/client/AutorizacionClient";
+import { matriculaClient } from "@/client/MatriculaClient";
 
+onMounted(async () => {
+  try {
+    // 1. Llamamos al token usando las credenciales (puedes pedirlas o tenerlas seguras)
+    const data = await autorizacionClient.generarToken("kevin", "tu_password");
+
+    // 2. Le pasamos el token obtenido al cliente de matriculación
+    matriculaClient.setToken(data.token);
+
+    console.log("Token cargado y listo para usar en las peticiones.");
+  } catch (error) {
+    console.error("No se pudo obtener el token al montar la página:", error);
+  }
+});
+</script>
 <style>
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
